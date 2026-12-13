@@ -1,0 +1,9 @@
+{
+  "name": "doubtroom",
+  "version": "1.0.0",
+  "description": "Real-time doubt-solving and code-sharing chatroom",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "ws": "^8.18.0" }
+}

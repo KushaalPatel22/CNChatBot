@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DoubtRoom</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form id="joinForm" class="join">
+    <h1>DoubtRoom</h1>
+    <p>Ask doubts, share code, solve them together.</p>
+    <label for="nameInput">Your name</label>
+    <input id="nameInput" maxlength="24" required autocomplete="nickname">
+    <label for="roomInput">Room</label>
+    <select id="roomInput">
+      <option>General</option><option>DSA</option><option>Web Dev</option>
+      <option>DBMS</option><option>Python</option><option>Java</option>
+    </select>
+    <button>Join chat</button>
+  </form>
+
+  <div id="app" hidden>
+    <aside>
+      <h2>DoubtRoom</h2>
+      <h3>Rooms</h3>
+      <nav id="rooms"></nav>
+      <h3>Online (<span id="count">0</span>)</h3>
+      <ul id="users"></ul>
+    </aside>
+
+    <main>
+      <header>
+        <strong id="roomTitle"></strong>
+        <span id="status" class="offline">Connecting…</span>
+        <label><input type="checkbox" id="openOnly"> Unsolved doubts only</label>
+      </header>
+
+      <section id="messages" aria-live="polite">
+        <button id="older" type="button" hidden>Load older messages</button>
+        <div id="list"></div>
+      </section>
+
+      <div id="typing"></div>
+
+      <form id="composer">
+        <div id="replyBar" hidden>
+          <span id="replyLabel"></span>
+          <button type="button" id="cancelReply" aria-label="Cancel reply">✕</button>
+        </div>
+        <div class="tools">
+          <select id="kind" aria-label="Message type">
+            <option value="text">Message</option>
+            <option value="doubt">Doubt</option>
+            <option value="code">Code</option>
+          </select>
+          <select id="lang" aria-label="Code language" hidden>
+            <option value="javascript">JavaScript</option><option value="python">Python</option>
+            <option value="java">Java</option><option value="c">C</option><option value="cpp">C++</option>
+            <option value="php">PHP</option><option value="sql">SQL</option>
+            <option value="html">HTML</option><option value="css">CSS</option><option value="other">Other</option>
+          </select>
+          <button type="button" id="codeBtn" title="Insert code block (Ctrl+Shift+C)">&lt;/&gt; Code block</button>
+          <small id="hint">Enter to send, Shift+Enter for new line</small>
+        </div>
+        <div id="preview" hidden></div>
+        <div class="row">
+          <textarea id="input" rows="2" maxlength="8000" placeholder="Type a message"></textarea>
+          <button>Send</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="/highlight.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
